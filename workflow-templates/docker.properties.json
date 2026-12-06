@@ -1,0 +1,7 @@
+{
+  "name": "PrivateServ.NET — Docker build",
+  "description": "Docker build checks. Review docs/workflows.md and adapt the repository prerequisites before enabling.",
+  "categories": [
+    "Dockerfile"
+  ]
+}

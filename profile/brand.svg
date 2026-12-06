@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="160" viewBox="0 0 960 160" role="img" aria-labelledby="title desc">
+  <title id="title">PrivateServ.NET</title>
+  <desc id="desc">Bring back the golden days. Independent gaming and technology network.</desc>
+  <rect width="960" height="160" rx="12" fill="#020617"/>
+  <rect x="0" y="144" width="960" height="16" fill="#020817"/>
+  <rect x="32" y="32" width="4" height="80" fill="#5CB9FF"/>
+  <text x="56" y="72" fill="#5CB9FF" font-family="Arial, sans-serif" font-size="36" font-weight="700">PrivateServ.NET</text>
+  <text x="56" y="108" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="20">Bring back the golden days.</text>
+</svg>

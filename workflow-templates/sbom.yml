@@ -1,0 +1,67 @@
+# Current dependency graph snapshot, not a release artifact attestation.
+name: Dependency graph SBOM
+on:
+  workflow_dispatch:
+  push:
+    branches: ["$default-branch"]
+permissions:
+  contents: read
+jobs:
+  sbom:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Request and retrieve SPDX report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json, os, time, urllib.request
+          base = os.environ["GITHUB_API_URL"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "X-GitHub-Api-Version": "2026-03-10",
+          }
+          def api(url):
+              return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30)
+          with api(f"{base}/repos/{repo}/dependency-graph/sbom/generate-report") as response:
+              fetch_url = json.load(response)["sbom_url"]
+          if not fetch_url.startswith(f"{base}/repos/{repo}/dependency-graph/sbom/fetch-report/"):
+              raise RuntimeError("Unexpected SBOM response URL")
+          # Never forward the API credential to the signed download host.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect)
+          for attempt in range(30):
+              try:
+                  response = opener.open(urllib.request.Request(fetch_url, headers=headers), timeout=30)
+              except urllib.error.HTTPError as error:
+                  if error.code != 302:
+                      raise
+                  location = error.headers["Location"]
+                  if not location.startswith("https://"):
+                      raise RuntimeError("SBOM download must use HTTPS")
+                  with urllib.request.urlopen(location, timeout=60) as download:
+                      payload = json.load(download)
+                  document = payload.get("sbom", payload)
+                  if not document.get("spdxVersion"):
+                      raise RuntimeError("Response is not SPDX JSON")
+                  with open("sbom.spdx.json", "w", encoding="utf-8") as output:
+                      json.dump(document, output, indent=2)
+                  break
+              else:
+                  with response:
+                      if response.status != 202:
+                          raise RuntimeError(f"Unexpected response: {response.status}")
+                  time.sleep(10)
+          else:
+              raise RuntimeError("SBOM generation did not complete in five minutes")
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dependency-graph-sbom
+          path: sbom.spdx.json
+          if-no-files-found: error
+          retention-days: 14

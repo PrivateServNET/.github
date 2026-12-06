@@ -1,0 +1,7 @@
+{
+  "name": "PrivateServ.NET — Project integration tests",
+  "description": "Project integration tests checks. Review docs/workflows.md and adapt the repository prerequisites before enabling.",
+  "categories": [
+    "Continuous integration"
+  ]
+}
