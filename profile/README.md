@@ -1,4 +1,6 @@
 
+![PrivateServ.NET — Bring back the golden days.](https://raw.githubusercontent.com/PrivateServNET/.github/main/profile/brand.svg)
+
 <div align="center">
 
 # PrivateServ.NET
@@ -33,6 +35,9 @@ Our mission is to preserve the legacy of classic multiplayer gaming while embrac
 - Build scalable and resilient infrastructure.
 - Support collaboration and open-source development.
 - Create a sustainable international gaming community.
+
+Our vision is an international community where classic multiplayer experiences
+remain accessible, supported by maintainable software and resilient services.
 
 ## Gaming Ecosystem
 
@@ -131,6 +136,20 @@ Developers, contributors, and gaming enthusiasts are welcome to explore our publ
 
 All contributions must comply with the respective project's license, contribution guidelines, and development standards.
 
+Contribution opportunities include reproducible bug reports, documentation,
+automated tests, accessibility improvements, game plugins and infrastructure
+tooling. Start with an individual repository's contribution guide and license;
+public visibility alone does not mean a project is open source.
+
+This engineering framework is proprietary and restricted to authorized internal
+use. Any separately released open-source project must explicitly carry its own
+approved license.
+
+Our shared [engineering framework](https://github.com/PrivateServNET/.github)
+defines contribution, development, security and governance expectations. Templates
+are adopted per repository; their presence does not imply that every control is
+already enabled across the organization.
+
 ## Community
 
 PrivateServ.NET is more than a gaming network. It is a growing ecosystem connecting players, developers, administrators, and technology enthusiasts who share a passion for multiplayer gaming and innovation.
@@ -141,6 +160,8 @@ Whether you are interested in classic gaming, modern software development, infra
 
 - **Website:** https://privateserv.net
 - **GitHub:** https://github.com/PrivateServNET
+- **Support and contact:** https://privateserv.net/contact
+- **Security:** [Private reporting guidance](https://github.com/PrivateServNET/.github/blob/main/SECURITY.md)
 
 ---
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security reporting policy
+    url: https://github.com/PrivateServNET/.github/blob/main/SECURITY.md
+    about: Read the private reporting instructions before sharing a vulnerability.
+  - name: Community and service support
+    url: https://privateserv.net/contact
+    about: Contact the staff for service support, account questions and community matters.

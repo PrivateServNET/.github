@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a reproducible defect without confidential information.
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report vulnerabilities here. Read the repository Security policy first.
+        Remove credentials, personal information, private addresses and sensitive logs.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Include the affected component and exact revision.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, runtime and relevant dependency versions; omit private infrastructure details.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide a minimal example using synthetic data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence and impact
+      description: Relevant logs, test output, frequency and any workaround.

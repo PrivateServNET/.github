@@ -1,0 +1,7 @@
+{
+  "name": "PrivateServ.NET — release",
+  "description": "release automation. Review prerequisites and limitations in docs/workflows.md before enabling.",
+  "categories": [
+    "Automation"
+  ]
+}
